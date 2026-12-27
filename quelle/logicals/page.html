@@ -184,8 +184,17 @@ $('diff').onclick=e=>{const b=e.target.closest('button');if(b){fresh=0;S.diff=+b
 const nextId=(t,d)=>t+'|'+d+'|'+(S.next[t+'|'+d]||1);
 $('themes').onclick=e=>{const b=e.target.closest('button');if(b)start(nextId(b.dataset.t,S.diff))};
 
+// ---------- Zurück-Taste und Wischgeste ----------
+// Verlauf: Startseite > spiel > block (großer Block) bzw. Startseite > stats
+const at0=()=>history.state&&history.state.v||'';
+const step=v=>{if(at0()!=v)history.pushState({v},'')};
+function goHome(){const v=at0();v?history.go(v=='block'?-2:-1):home()}
+addEventListener('popstate',()=>{const v=at0();document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+ if(v=='spiel'||v=='block'){if(P){closeTip();zoom=null;draw()}else if(S.last&&S.saves[S.last])start(S.last);else{history.replaceState(null,'');home()}}
+ else if(v=='stats')stats();else home();scrollTo(0,0)});
+
 // ---------- Ergebnisse ----------
-function stats(){$('home').hidden=true;$('stats').hidden=false;const W=Object.entries(S.won),n=W.length;
+function stats(){P=null;$('game').hidden=true;$('home').hidden=true;$('stats').hidden=false;const W=Object.entries(S.won),n=W.length;
  $('keepsw').setAttribute('aria-pressed',!!S.stat);
  $('ssum').textContent=!S.stat?'Noch ausgeschaltet.':n?n+' Rätsel gelöst':'Noch kein Rätsel gelöst.';
  $('sbox').hidden=$('lbox').hidden=!n;
@@ -193,7 +202,7 @@ function stats(){$('home').hidden=true;$('stats').hidden=false;const W=Object.en
   return`<tr><td>${d.n}</td><td>${w.length}</td><td>${b.length?time(Math.min(...b)):'–'}</td><td>${a.length?time(Math.round(a.reduce((x,y)=>x+y)/a.length)):'–'}</td></tr>`}).join('');
  const L=W.map(([k,t],i)=>({k,t,i,m:S.meta[k]||{h:0,d:''}})).sort((a,b)=>b.m.d.localeCompare(a.m.d)||b.i-a.i).slice(0,20);
  $('slog').innerHTML='<tr><th>Rätsel</th><th>Tipps</th><th>Zeit</th></tr>'+L.map(({k,t,m})=>`<tr><td>${label(k)}${m.d?`<small style="display:block;font-weight:400;color:var(--mut);font-size:13px">${m.d.split('-').reverse().map(Number).join('.')}</small>`:''}</td><td>${m.h}</td><td>${time(t)}</td></tr>`).join('')}
-$('tostats').onclick=()=>{stats();scrollTo(0,0)};$('sback').onclick=()=>{home();scrollTo(0,0)};
+$('tostats').onclick=()=>{stats();step('stats');scrollTo(0,0)};$('sback').onclick=goHome;
 function sure(h,p,f){$('sh').textContent=h;$('sp').textContent=p;$('yes').onclick=()=>{$('sure').close();f()};$('sure').showModal()}
 $('keepsw').onclick=()=>{const off=()=>{S.stat=0;S.won={};S.meta={};save();stats()};
  if(!S.stat){fresh=0;S.stat=1;save();stats()}else if(Object.keys(S.won).length)sure('Ergebnisse löschen?','Zeiten und Bestwerte auf diesem Gerät werden gelöscht. Das lässt sich nicht rückgängig machen. Angefangene Rätsel bleiben.',off);else off()};
@@ -217,7 +226,7 @@ function start(id){fresh=0;P=make(id);N=P.s*P.cats.length;
  M=G.m.length==N*N?Uint8Array.from(G.m,Number):new Uint8Array(N*N);
  hist=[];zoom=null;sel=-1;tip=null;bad.clear();S.last=id;S.open=1;
  const ks=Object.keys(S.saves);if(ks.length>40)delete S.saves[ks.find(k=>k!=id)];
- $('home').hidden=true;$('game').hidden=false;$('tip').hidden=true;$('clues').hidden=false;
+ if(at0()!='block')step('spiel');$('home').hidden=$('stats').hidden=true;$('game').hidden=false;$('tip').hidden=true;$('clues').hidden=false;
  const f=label(id).split(', ');$('gt').textContent=f[0];$('gd').textContent=id.includes('tag')?'Rätsel des Tages, '+f[1]:f[1];
  $('clock').textContent=time(G.t);save();clues();$('clues').scrollTop=0;draw();
  if(!S.seen){S.seen=1;save();$('help').showModal()}}
@@ -237,6 +246,7 @@ function draw(){if(!P)return;const n=P.s,c=P.cats.length,wide=innerWidth>=820,L=
  const W=(wide?Math.min(innerWidth-440,620):innerWidth)-18;
  const fit=(r,k,lw)=>Math.floor(Math.min((W-18-lw-3*(k+1)-k*(n+1))/(k*n),wide?(innerHeight-190-lw-r*(n+4))/(r*n):99));
  const big=fit(c-1,c-1,74);direct=big>=28;if(direct)zoom=null;
+ if(zoom)step('block');else if(at0()=='block')history.back();
  const z=zoom,rows=z?[z[0]]:L.rows,cols=z?[z[1]]:L.cols,lw=z?96:74;
  const s=z?Math.min(fit(1,1,lw),54,wide?99:Math.floor((innerHeight*.56-150)/n)):Math.min(big,wide?46:40),bw=s*n+n+1;
  const g=$('g');g.style.gridTemplate=`18px ${lw}px repeat(${rows.length},${bw}px) / 18px ${lw}px repeat(${cols.length},${bw}px)`;
@@ -298,8 +308,8 @@ function win(){const id=P.id,[t,d,k]=id.split('|'),n=P.s;if(!k.startsWith('tag')
  delete S.saves[id];S.last=null;S.open=0;save();$('toast').hidden=true;$('win').showModal()}
 $('next').onclick=()=>{const[t,d]=P.id.split('|');$('win').close();start(nextId(t,d))};
 $('home2').onclick=()=>$('win').close();
-$('win').addEventListener('close',()=>{if(!S.open)home()});
-$('back').onclick=home;
+$('win').addEventListener('close',()=>{if(!S.open&&P)goHome()});
+$('back').onclick=goHome;
 const SW=[['auto','Automatische Kreuze','Ein Häkchen füllt Zeile und Spalte'],['live','Fehler sofort zeigen','Falsche Markierungen werden rot'],['tg','X und – statt Häkchen und Kreuz','X heißt passt, – heißt ausgeschlossen']];
 const sws=()=>$('sws').innerHTML=SW.map(([k,a,b])=>`<button class="sw" data-k="${k}" aria-pressed="${!!S.set[k]}"><span>${a}<small>${b}</small></span><i></i></button>`).join('');
 $('sws').onclick=e=>{const b=e.target.closest('button');if(b){S.set[b.dataset.k]^=1;save();sws();paint()}};
@@ -310,6 +320,6 @@ $('other').onclick=()=>{const[t,d,k]=P.id.split('|');if(!k.startsWith('tag')){de
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 setInterval(()=>{if(P&&S.open&&!document.hidden&&!document.querySelector('dialog[open]')){G.t++;$('clock').textContent=time(G.t);if(G.t%5==0)save()}},1000);
 addEventListener('resize',()=>draw());
-if(S.open&&S.last&&S.saves[S.last])start(S.last);else home();
+if(S.open&&S.last&&S.saves[S.last])start(S.last);else if(at0()=='stats')stats();else{if(at0())history.replaceState(null,'');home()}
 }
 </script></body></html>
