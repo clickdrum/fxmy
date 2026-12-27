@@ -60,6 +60,11 @@ jobs:
             n=$(basename "$d")
             r=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://fxmy.de/$n/")
             echo "fxmy.de/$n/: $r"
+            # Auch ohne Schrägstrich am Ende muss die Adresse auf fxmy.de bleiben
+            e=$(curl -sL -o /tmp/seite -w '%{http_code} %{url_effective}' "https://fxmy.de/$n")
+            echo "fxmy.de/$n: $e, Inhalt $(cmp -s /tmp/seite "projekte/$n/index.html" && echo gleich || echo anders)"
+            case "$e" in *"//fxmy.de/$n"*) ;; *) echo "::error::fxmy.de/$n landet auf $e"; fehler=1;; esac
             case "$r" in 200*|401*) ;; *) echo "::error::fxmy.de/$n/ antwortet mit $r"; fehler=1;; esac
           done
+          echo "Unverändert erwartet: / = $(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' https://fxmy.de/), hrc/ = $(curl -s -o /dev/null -w '%{http_code}' https://fxmy.de/hrc/)"
           exit $fehler
