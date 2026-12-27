@@ -6,7 +6,7 @@ Gemischte Projekte auf fxmy.de. Jeder Ordner unter `projekte/` ist nach einem Pu
 |---|---|---|
 | `projekte/logicals` | fxmy.de/logicals/ | Logikrätsel fürs Handy (Quelle: `quelle/logicals`) |
 
-`fxmy.de/hrc/` gehört nicht hierher, sondern wird aus `clickdrum/hrc` ausgeliefert. Das Deployment verweigert einen Ordner mit diesem Namen.
+`fxmy.de/hrc/` gehört nicht hierher, sondern wird aus `clickdrum/hrc` ausgeliefert. Auch `fxmy.de/zeit/` liegt schon auf dem Server. Das Deployment verweigert Ordner mit diesen beiden Namen.
 
 ## Neues Projekt
 Ordner unter `projekte/` anlegen (nur Kleinbuchstaben, Ziffern, Bindestriche), `index.html` hinein, pushen.

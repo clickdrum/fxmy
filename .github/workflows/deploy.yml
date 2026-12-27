@@ -33,12 +33,14 @@ jobs:
           for d in projekte/*/; do
             n=$(basename "$d")
             [[ "$n" =~ ^[a-z0-9][a-z0-9-]*$ ]] || { echo "::error::Ungültiger Ordnername: $n"; exit 1; }
-            # hrc wird aus clickdrum/hrc ausgeliefert und darf hier nie überschrieben werden
-            [ "$n" != "hrc" ] || { echo "::error::hrc gehört zum Repo clickdrum/hrc"; exit 1; }
+            # Diese Ordner liegen schon auf dem Server und werden nicht aus diesem Repo ausgeliefert
+            case "$n" in hrc|zeit) echo "::error::$n gehört nicht zu diesem Repo"; exit 1;; esac
           done
 
       - name: Projekte per SFTP hochladen
         run: |
+          # Versehentliche Leerzeichen im Secret entfernen
+          SFTP_PATH=$(printf '%s' "$SFTP_PATH" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
           for d in projekte/*/; do
             n=$(basename "$d")

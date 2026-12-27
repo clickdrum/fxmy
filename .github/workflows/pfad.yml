@@ -17,5 +17,7 @@ jobs:
     steps:
       - name: Namen im Zielverzeichnis auflisten
         run: |
+          # Versehentliche Leerzeichen im Secret entfernen
+          SFTP_PATH=$(printf '%s' "$SFTP_PATH" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
           command -v lftp >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq lftp >/dev/null; }
           lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST" -e "set sftp:auto-confirm yes; set net:max-retries 2; cd \"$SFTP_PATH\"; echo START; pwd; cls -la; echo DARUEBER; cls -la ../; echo ENDE; bye" 2>&1
