@@ -1,0 +1,59 @@
+name: Deploy (fxmy.de)
+
+# Jeder Ordner unter projekte/ landet als fxmy.de/<ordner>/ auf dem Webspace.
+on:
+  push:
+    branches: [main]
+    paths: ['projekte/**', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SFTP_HOST: ${{ secrets.SFTP_HOST }}
+      SFTP_USER: ${{ secrets.SFTP_USER }}
+      LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+      SFTP_PATH: ${{ secrets.SFTP_PATH }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ordnernamen und Secrets prüfen
+        run: |
+          for v in SFTP_HOST SFTP_USER LFTP_PASSWORD SFTP_PATH; do
+            [ -n "${!v}" ] || { echo "::error::Secret für $v fehlt"; exit 1; }
+          done
+          for d in projekte/*/; do
+            n=$(basename "$d")
+            [[ "$n" =~ ^[a-z0-9][a-z0-9-]*$ ]] || { echo "::error::Ungültiger Ordnername: $n"; exit 1; }
+            # hrc wird aus clickdrum/hrc ausgeliefert und darf hier nie überschrieben werden
+            [ "$n" != "hrc" ] || { echo "::error::hrc gehört zum Repo clickdrum/hrc"; exit 1; }
+          done
+
+      - name: Projekte per SFTP hochladen
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          for d in projekte/*/; do
+            n=$(basename "$d")
+            echo "== $n"
+            # --delete wirkt nur innerhalb des jeweiligen Projektordners, .ht*-Dateien bleiben unberührt
+            lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST" -e "set cmd:fail-exit yes; set sftp:auto-confirm yes; set net:max-retries 2; mirror --reverse --delete --parallel=4 --verbose=1 --exclude-glob .ht* projekte/$n \"${SFTP_PATH%/}/$n\"; bye"
+          done
+
+      - name: Erreichbarkeit prüfen
+        run: |
+          fehler=0
+          for d in projekte/*/; do
+            n=$(basename "$d")
+            r=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://fxmy.de/$n/")
+            echo "fxmy.de/$n/: $r"
+            case "$r" in 200*|401*) ;; *) echo "::error::fxmy.de/$n/ antwortet mit $r"; fehler=1;; esac
+          done
+          exit $fehler

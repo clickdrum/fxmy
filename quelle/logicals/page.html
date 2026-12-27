@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Logicals</title>
+<meta name="claude:search" content="Deutsches Logikrätsel-Spiel fürs Handy: Logicals mit Kreuzchen-Raster, auch Logikgitter, Zebrarätsel oder Einstein-Rätsel genannt. Man liest Hinweise, setzt Häkchen und Kreuze und findet heraus, was zusammengehört. Acht Themen, vier Schwierigkeitsgrade, Rätsel des Tages, erklärte Tipps, salbeigrüne Gestaltung.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eceeec,#151815);--card:light-dark(#fff,#222722);--ink:light-dark(#1d211d,#e9eee9);--mut:light-dark(#5b625b,#a3aca3);--line:light-dark(#d3dad3,#3a423a);--sage:#7f9f7f;--deep:light-dark(#3f5a3f,#a9c6a9);--soft:light-dark(#eef3ee,#2b332b);--red:light-dark(#c2402c,#ff8d78);--sun:#f3c64b;
+--c0:light-dark(#d5e3d5,#344834);--c1:light-dark(#f7e4b0,#54451c);--c2:light-dark(#cfe0ee,#26404f);--c3:light-dark(#efd5dc,#523039)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Aptos,"Segoe UI Variable","Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+h1,h2,p{margin:0}
+.btn{min-height:48px;padding:0 20px;border-radius:24px;background:#3f5a3f;color:#fff;font-weight:600}
+.btn.q{background:var(--soft);color:var(--deep)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#home{min-height:100%}
+.top{background:var(--sage);padding:26px max(18px,calc(50vw - 480px)) 72px;position:relative;overflow:hidden}
+.top h1{color:#fff;font-size:46px;line-height:1.05;letter-spacing:-.02em}
+.top p{color:#142014;max-width:15em;margin-top:8px;font-size:17px;line-height:1.35}
+.top svg{position:absolute;right:max(-46px,calc(50vw - 480px));top:-14px;width:230px}
+.in{padding:0 max(16px,calc(50vw - 480px)) 40px;margin-top:-48px;position:relative;display:grid;gap:22px}
+#lead{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+#lead button{background:var(--card);border-radius:20px;padding:16px 18px;text-align:left;display:flex;gap:14px;align-items:center;box-shadow:0 2px 0 var(--line)}
+#lead b{display:block;font-size:18px}#lead small{color:var(--mut);font-size:14px}
+#lead svg{width:52px;height:52px;border-radius:14px;flex:none}
+.in h2{font-size:20px;margin-bottom:10px}
+#diff{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-radius:16px;padding:4px}
+#diff button{min-height:54px;border-radius:12px;font-weight:600;font-size:15px;line-height:1.2}
+#diff small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+#diff [aria-pressed=true]{background:#3f5a3f;color:#fff}#diff [aria-pressed=true] small{color:#dbe7db}
+#themes{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+#themes button{background:var(--card);border-radius:20px;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+#themes svg{display:block;width:100%;aspect-ratio:3/2}
+#themes div{padding:10px 14px 14px}#themes b{display:block;font-size:17px}
+#themes small{color:var(--mut);font-size:14px;line-height:1.3;display:block}#themes i{font-style:normal;font-size:14px;color:var(--deep);font-weight:600;display:block;margin-top:6px}
+</style>
+<main id="home" hidden>
+ <header class="top"><h1>Logicals</h1><p>Hinweise lesen, ausschließen, kombinieren.</p>
+ <svg viewBox="0 0 230 230" aria-hidden="true"><g transform="rotate(9 115 115)"><path d="M60 30h150v75h-75v75H60z" fill="#5c7a5c" transform="translate(6 8)"/><path d="M60 30h150v75h-75v75H60z" fill="#fff"/><path d="M85 30v150M110 30v150M160 30v75M185 30v75M60 55h150M60 80h150M60 130h75M60 155h75" stroke="#c9d6c9" stroke-width="1.5"/><path d="M135 30v150M60 105h150" stroke="#3f5a3f" stroke-width="3"/><path d="M60 80h25v-25H60zM185 55h25V30h-25zM110 155h25v25h-25z" fill="#f3c64b"/><path d="m66 68 5 6 9-12M191 43l5 6 9-12M116 168l5 6 9-12" fill="none" stroke="#1d211d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m68 38 9 9m0-9-9 9M93 63l9 9m0-9-9 9M118 63l9 9m0-9-9 9M68 88l9 9m0-9-9 9M168 38l9 9m0-9-9 9M143 38l9 9m0-9-9 9M193 63l9 9m0-9-9 9M118 138l9 9m0-9-9 9M93 163l9 9m0-9-9 9" stroke="#7f9f7f" stroke-width="2.5" stroke-linecap="round"/></g></svg></header>
+ <div class="in"><div id="lead"></div>
+ <section><h2>Schwierigkeit</h2><div id="diff" role="group" aria-label="Schwierigkeit"></div></section>
+ <section><h2>Neues Rätsel</h2><div id="themes"></div></section></div>
+</main>
+
+<style>
+#game{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#bar{display:flex;align-items:center;gap:4px;background:var(--sage);color:#142014;padding:2px 6px}
+#bar button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+#bar div{flex:1;line-height:1.15}#bar b{display:block;font-size:17px}#bar small{font-size:13px}
+#bar time{font-variant-numeric:tabular-nums;font-weight:600}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#play{flex:1;min-height:0;display:flex;flex-direction:column}
+#zone{flex:none;padding:8px 8px 6px;display:flex;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none}
+#g{display:grid;gap:3px}
+.cat{border-radius:5px;font-size:13px;font-weight:700;display:grid;place-items:center;overflow:hidden;white-space:nowrap;line-height:1}
+.v{writing-mode:vertical-rl;transform:rotate(180deg)}
+.lab{display:grid;gap:1px;border-radius:5px;overflow:hidden}
+.lab span{display:flex;align-items:center;font-size:13px;line-height:1;white-space:nowrap;padding:0 3px;overflow:hidden}
+.lab.v span{padding:5px 0}
+.lab .on{background:#3f5a3f;color:#fff;font-weight:700}
+.k0{background:var(--c0)}.k1{background:var(--c1)}.k2{background:var(--c2)}.k3{background:var(--c3)}
+.b{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.c{background:var(--card);display:grid;place-items:center;border-radius:0}
+.c svg{width:62%;height:62%;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.c.f{background:light-dark(#fff3cd,#4a411f)}
+.x svg{stroke:var(--mut)}.a svg{stroke:light-dark(#b4beb4,#566056);stroke-width:2.6}.y{background:#5c7a5c!important}.y svg{stroke:#fff;stroke-width:4}
+.w{background:light-dark(#fbdcd6,#5a2a22)!important}.w svg{stroke:var(--red)}
+.h{box-shadow:inset 0 0 0 3px var(--sun);animation:p 1s infinite alternate}@keyframes p{to{box-shadow:inset 0 0 0 5px var(--sun)}}
+.mini{display:grid;gap:2px}.mini button{border-radius:4px;background:linear-gradient(0deg,var(--sage) var(--p),var(--card) var(--p));border:1px solid var(--line)}.mini [aria-pressed=true]{outline:3px solid var(--deep);outline-offset:-2px}
+#say{text-align:center;color:var(--mut);font-size:14px;padding:0 16px 6px}
+#clues{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:2px 10px 12px;list-style:none;border-top:1px solid var(--line)}
+#clues li{display:flex;align-items:flex-start;border-bottom:1px solid var(--line)}
+#clues .no{flex:none;width:44px;min-height:48px;display:grid;place-items:start center;padding-top:10px}
+#clues .no span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--soft);color:var(--deep)}
+#clues .tx{flex:1;text-align:left;padding:11px 6px 11px 4px;min-height:48px;line-height:1.35}
+#clues .sel{background:light-dark(#fff3cd,#4a411f);border-radius:10px}
+#clues .ok .tx{color:var(--mut);text-decoration:line-through}#clues .ok .no span{background:var(--sage);color:#fff}
+#tip{margin:auto 10px 10px;background:var(--card);border:2px solid var(--sun);border-radius:18px;padding:14px 16px}
+#tip div{display:flex;gap:8px;margin-top:12px}#tip .btn{flex:1}
+#tools{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--card);border-top:1px solid var(--line);padding:4px 4px max(4px,env(safe-area-inset-bottom,0px))}
+#tools button{min-height:52px;font-size:13px;display:grid;justify-items:center;align-content:center;gap:2px;border-radius:12px}#tools button:active{background:var(--soft)}#tools :disabled{opacity:.35}
+#toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;font-size:15px;width:max-content;max-width:90vw;text-align:center;pointer-events:none;z-index:9}
+@media(min-width:820px){#play{flex-direction:row;justify-content:center;gap:20px;padding:14px}#left{align-self:start}#right{max-width:460px;background:var(--card);border-radius:20px;overflow:hidden}#clues{border:0}}
+#right{flex:1;min-height:0;display:flex;flex-direction:column}
+dialog{border:0;border-radius:24px;background:var(--card);color:var(--ink);padding:22px 20px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:#0008}dialog h2{font-size:26px;line-height:1.1;margin-bottom:12px}dialog .btn{width:100%;margin-top:10px}
+dialog ol{margin:0;padding-left:1.3em;display:grid;gap:8px}
+.sw{display:flex;width:100%;min-height:52px;align-items:center;justify-content:space-between;gap:12px;text-align:left;border-bottom:1px solid var(--line)}
+.sw small{display:block;color:var(--mut);font-size:13px}.sw i{flex:none;width:48px;height:28px;border-radius:14px;background:var(--line);position:relative}.sw i::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .15s}.sw[aria-pressed=true] i{background:#5c7a5c}.sw[aria-pressed=true] i::after{left:23px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 4px}th{background:var(--soft);color:var(--mut);text-align:left}td,th{padding:8px 5px}td{border-top:1px solid var(--line)}td:first-child{font-weight:700}
+</style>
+<main id="game" hidden>
+ <header id="bar"><button id="back" aria-label="Zur Übersicht"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><b id="gt"></b><small id="gd"></small></div><time id="clock">0:00</time><button id="menu" aria-label="Einstellungen und Anleitung"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
+ <div id="play"><div id="left"><div id="zone"><div id="g"></div></div><p id="say"></p></div>
+ <div id="right"><ol id="clues"></ol><div id="tip" role="status" hidden><p></p><div><button class="btn q" id="tipno">Schließen</button><button class="btn" id="tipgo">Eintragen</button></div></div></div></div>
+ <nav id="tools">
+  <button id="undo"><svg class="i" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Rückgängig</button>
+  <button id="whole"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h16v8h-8v8H4zM12 4v8H4"/></svg>Übersicht</button>
+  <button id="check"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg>Prüfen</button>
+  <button id="hint"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c1 1 1 1.500 1 2.500h6c0-1 0-1.500 1-2.500A6 6 0 0 0 12 3z"/></svg>Tipp</button>
+ </nav>
+</main>
+<div id="toast" role="status" hidden></div>
+<dialog id="help"><h2>So geht’s</h2><ol><li>Jede Zeile und jede Spalte eines Blocks hat genau einen Treffer.</li><li>Einmal tippen setzt ein Kreuz (ausgeschlossen), zweimal ein Häkchen (passt), dreimal leert das Feld.</li><li>Mit dem Finger ziehen setzt mehrere Kreuze auf einmal.</li><li>Tippe auf einen Hinweis, um die passenden Felder zu sehen. Tippe auf seine Nummer, um ihn abzuhaken.</li><li>Fertig bist du, wenn die oberste Blockreihe komplett ist.</li></ol><button class="btn" data-x>Los geht’s</button></dialog>
+<dialog id="set"><h2>Einstellungen</h2><div id="sws"></div><button class="btn q" id="how">So geht’s</button><button class="btn q" id="reset">Von vorn beginnen</button><button class="btn q" id="other">Anderes Rätsel, gleiches Thema</button><button class="btn" data-x>Weiterspielen</button></dialog>
+<dialog id="win"><h2>Gelöst!</h2><p id="wt"></p><table id="sol"></table><button class="btn" id="next">Nächstes Rätsel</button><button class="btn q" id="home2">Zur Übersicht</button></dialog>
+
+<script>
+/*ENGINE*/
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='logicals-v1';
+let S={next:{},done:{},won:{},saves:{},diff:0,last:null,open:0,seen:0,set:{auto:1,live:0,tg:0}};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={...S,...o,set:{...S.set,...o.set}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const time=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
+const art=(bg,p)=>`<svg viewBox="0 0 150 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="${bg}" d="M0 0h150v100H0z"/>${p}</svg>`;
+const ART={
+hunde:art('#f3c64b','<path d="M0 74q40-14 80-4t70-6v36H0z" fill="#7f9f7f"/><path d="M50 50h44q10 0 10 10v24h-9V70H58v14h-9V60z" fill="#7a4a2c"/><path d="M88 58V38q0-9 10-9h7l12 8q2 8-7 9l-6 1v14z" fill="#8f5a37"/><path d="M94 30q-9 2-8 19 8 1 10-8z" fill="#5a3520"/><circle cx="104" cy="37" r="2" fill="#1d211d"/><path d="M51 56q-13-4-13-18" stroke="#7a4a2c" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="127" cy="79" r="7" fill="#c2402c"/>'),
+cafe:art('#d9826a','<path d="M0 76h150v24H0z" fill="#8c4636"/><path d="M96 46h12q10 0 10 9t-10 9H96" fill="none" stroke="#fff" stroke-width="6"/><path d="M44 40h56v14q0 24-28 24T44 54z" fill="#fff"/><path d="M84 40h16v14q0 20-20 23 6-8 4-37z" fill="#e6dcd6"/><ellipse cx="72" cy="40" rx="28" ry="6" fill="#4a2a1c"/><ellipse cx="72" cy="80" rx="40" ry="5" fill="#f4ebe6"/><path d="M62 28q-5-7 0-12t0-10M80 28q-5-7 0-12t0-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>'),
+huette:art('#9cc3da','<circle cx="118" cy="24" r="11" fill="#fff3cd"/><path d="M-5 84 42 20l28 38 20-24 65 60z" fill="#54707f"/><path d="M42 20 28 39l9 5 6-6 8 7 6-5z" fill="#fff"/><path d="M0 80q70-16 150 0v20H0z" fill="#7f9f7f"/><path d="M80 62h38v24H80z" fill="#7a4a2c"/><path d="M73 65l26-21 26 21-3 4-23-18-23 18z" fill="#c2402c"/><path d="M86 68h9v8h-9z" fill="#f3c64b"/><path d="M103 68h9v18h-9z" fill="#4a2a1c"/>'),
+garten:art('#a9c69b','<path d="M0 76h150v24H0z" fill="#6b4a33"/><ellipse cx="75" cy="60" rx="37" ry="26" fill="#e07b26"/><ellipse cx="75" cy="60" rx="23" ry="26" fill="#ef9135"/><ellipse cx="75" cy="60" rx="9" ry="26" fill="#f7a951"/><path d="M73 36q-2-12 8-17l5 5q-7 3-6 12z" fill="#3f5a3f"/><path d="M84 32q14-14 28-4-10 12-28 4z" fill="#5c7a5c"/>'),
+floh:art('#c9b3d6','<path d="M0 80h150v20H0z" fill="#75588a"/><path d="M64 78h22v5H64zM73 48h4v32h-4z" fill="#5a3520"/><path d="M58 18h34l14 32H44z" fill="#f3c64b"/><path d="M80 18h12l14 32H88z" fill="#d9a62e"/><path d="M96 50v12" stroke="#5a3520" stroke-width="2"/><circle cx="96" cy="64" r="3" fill="#5a3520"/><path d="M112 58h20l-3 22h-14z" fill="#54909c"/><path d="M116 58q0-9 6-9t6 9" fill="none" stroke="#54909c" stroke-width="3"/><path d="M16 56h28v24H16z" fill="#a4553c"/><circle cx="30" cy="67" r="8" fill="#fff"/><path d="M30 62v5l4 2" stroke="#1d211d" stroke-width="2" fill="none"/>'),
+hafen:art('#f0b98d','<circle cx="112" cy="34" r="14" fill="#fff0d0"/><path d="M0 70h150v30H0z" fill="#2f6676"/><path d="M74 12h3v52h-3z" fill="#4a2a1c"/><path d="M72 16v40H40q22-12 32-40z" fill="#fff"/><path d="M79 20v36h28q-20-10-28-36z" fill="#ecdccb"/><path d="M34 60h84l-12 20H46z" fill="#8c3b2c"/><path d="M36 64h80l-3 4H39z" fill="#f3c64b"/><path d="M0 80q12-6 25 0t25 0 25 0 25 0 25 0 25 0v20H0z" fill="#24505d"/>'),
+museum:art('#35425e','<circle cx="122" cy="22" r="10" fill="#fff3cd"/><path d="M30 78h90v8H30zM24 86h102v14H24z" fill="#b9c0cf"/><path d="M75 18l48 22H27z" fill="#dfe3ec"/><path d="M36 42h10v36H36zM58 42h10v36H58zM82 42h10v36H82zM104 42h10v36h-10z" fill="#dfe3ec"/><path d="M43 42h3v36h-3zM65 42h3v36h-3zM89 42h3v36h-3zM111 42h3v36h-3z" fill="#97a1b8"/><path d="M69 27h12l4 5-10 8-10-8z" fill="#7fd3e0"/>'),
+all:art('#2c2a4a','<g fill="#fff"><circle cx="20" cy="20" r="1.500"/><circle cx="48" cy="12" r="1"/><circle cx="130" cy="58" r="1.500"/><circle cx="30" cy="62" r="1"/><circle cx="98" cy="14" r="1.500"/></g><circle cx="122" cy="26" r="13" fill="#e39a5c"/><ellipse cx="122" cy="26" rx="22" ry="4" fill="none" stroke="#f3d9a8" stroke-width="3" transform="rotate(-18 122 26)"/><g transform="rotate(28 72 56)"><path d="M58 50 46 72h14zM86 50l12 22H84z" fill="#c2402c"/><path d="M72 10q18 20 14 62H58q-4-42 14-62z" fill="#fff"/><path d="M72 10q18 20 14 62h-9q4-40-5-62z" fill="#cfd3e4"/><circle cx="72" cy="40" r="7" fill="#54909c"/><path d="M64 72h16l-8 22z" fill="#f3c64b"/></g>')};
+const now=()=>new Date(),day=()=>{const d=now();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+const daily=()=>{const r=rng('tag'+day());return T[r()*T.length|0].id+'|'+[2,0,1,1,2,2,3][now().getDay()]+'|tag'+day()};
+const label=id=>{const[t,d,k]=id.split('|');return T.find(x=>x.id==t).n+', '+DIFF[d].n+(k.startsWith('tag')?'':' Nr. '+k)};
+
+function home(){S.open=0;save();P=null;$('game').hidden=true;$('home').hidden=false;$('tip').hidden=true;
+ const dl=daily(),l=S.last&&S.saves[S.last];
+ $('lead').innerHTML=(l?`<button data-id="${S.last}">${ART[S.last.split('|')[0]]}<span><b>Weiterspielen</b><small>${label(S.last)}, ${time(l.t)}</small></span></button>`:'')+
+ `<button data-id="${dl}">${ART[dl.split('|')[0]]}<span><b>Rätsel des Tages</b><small>${S.won[dl]?'Gelöst in '+time(S.won[dl]):label(dl)}</small></span></button>`;
+ $('diff').innerHTML=DIFF.map((d,i)=>`<button data-d="${i}" aria-pressed="${i==S.diff}">${d.n}<small>${d.c}×${d.s}</small></button>`).join('');
+ $('themes').innerHTML=T.map(t=>{const n=S.done[t.id+'|'+S.diff]||0;return`<button data-t="${t.id}">${ART[t.id]}<div><b>${t.n}</b><small>${t.d}</small>${n?`<i>${n} gelöst</i>`:''}</div></button>`}).join('')}
+$('lead').onclick=e=>{const b=e.target.closest('button');if(b)start(b.dataset.id)};
+$('diff').onclick=e=>{const b=e.target.closest('button');if(b){S.diff=+b.dataset.d;home()}};
+const nextId=(t,d)=>t+'|'+d+'|'+(S.next[t+'|'+d]||1);
+$('themes').onclick=e=>{const b=e.target.closest('button');if(b)start(nextId(b.dataset.t,S.diff))};
+
+// ---------- Spiel ----------
+let P,N,M,E,G,hist,zoom,direct,sel=-1,tip=null,bad=new Set(),tw,cells=[];
+const enc=m=>m.join('');
+function start(id){P=make(id);N=P.s*P.cats.length;
+ G=S.saves[id]||(S.saves[id]={m:'',ok:[],t:0,h:0});
+ M=G.m.length==N*N?Uint8Array.from(G.m,Number):new Uint8Array(N*N);
+ hist=[];zoom=null;sel=-1;tip=null;bad.clear();S.last=id;S.open=1;
+ const ks=Object.keys(S.saves);if(ks.length>40)delete S.saves[ks.find(k=>k!=id)];
+ $('home').hidden=true;$('game').hidden=false;$('tip').hidden=true;$('clues').hidden=false;
+ const f=label(id).split(', ');$('gt').textContent=f[0];$('gd').textContent=id.includes('tag')?'Rätsel des Tages, '+f[1]:f[1];
+ $('clock').textContent=time(G.t);save();clues();$('clues').scrollTop=0;draw();
+ if(!S.seen){S.seen=1;save();$('help').showModal()}}
+function eff(){const n=P.s;E=M.slice();if(S.set.auto)for(let i=0;i<N;i++)for(let j=0;j<N;j++)if(M[i*N+j]==2){const c=(j/n|0)*n;for(let k=0;k<n;k++){const q=c+k;if(!E[i*N+q])E[i*N+q]=E[q*N+i]=1}}return E}
+function clues(){$('clues').innerHTML=P.txt.map((t,i)=>`<li class="${G.ok.includes(i)?'ok ':''}${sel==i?'sel':''}"><button class="no" data-n="${i}" aria-pressed="${G.ok.includes(i)}" aria-label="Hinweis ${i+1} abhaken"><span>${i+1}</span></button><button class="tx" data-c="${i}" aria-pressed="${sel==i}">${t}</button></li>`).join('')}
+$('clues').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.n){const i=+d.n;G.ok=G.ok.includes(i)?G.ok.filter(x=>x!=i):[...G.ok,i];save()}else{sel=sel==+d.c?-1:+d.c;
+  if(sel>=0&&zoom){const p=pairs(sel);if(p.length&&!p.some(([i,j])=>inBlock(i,j)))zoomTo(p[0][0],p[0][1])}}
+ clues();draw()};
+const pairs=q=>{const x=P.clues[q].x,o=[],n=P.s;for(const i of x)for(const j of x)if((i/n|0)!=(j/n|0))o.push(i<j?[i,j]:[j,i]);return o};
+// Treppenraster: Zeilen 0, letzte … 2; Spalten 1 … letzte
+const layout=()=>{const c=P.cats.length;return{rows:[0,...[...Array(c-2).keys()].map(i=>c-1-i)],cols:[...Array(c-1).keys()].map(i=>i+1)}};
+const blockOf=(i,j)=>{let a=i/P.s|0,b=j/P.s|0;if(a>b)[a,b]=[b,a];return a==0?[0,b]:[b,a]};
+const inBlock=(i,j)=>zoom&&blockOf(i,j).join()==zoom.join();
+const zoomTo=(i,j)=>{zoom=blockOf(i,j)};
+function draw(){if(!P)return;const n=P.s,c=P.cats.length,wide=innerWidth>=820,L=layout();
+ const W=(wide?Math.min(innerWidth-440,620):innerWidth)-18;
+ const fit=(r,k,lw)=>Math.floor(Math.min((W-18-lw-3*(k+1)-k*(n+1))/(k*n),wide?(innerHeight-190-lw-r*(n+4))/(r*n):99));
+ const big=fit(c-1,c-1,74);direct=big>=28;if(direct)zoom=null;
+ const z=zoom,rows=z?[z[0]]:L.rows,cols=z?[z[1]]:L.cols,lw=z?96:74;
+ const s=z?Math.min(fit(1,1,lw),54,wide?99:Math.floor((innerHeight*.56-150)/n)):Math.min(big,wide?46:40),bw=s*n+n+1;
+ const g=$('g');g.style.gridTemplate=`18px ${lw}px repeat(${rows.length},${bw}px) / 18px ${lw}px repeat(${cols.length},${bw}px)`;
+ const on=new Set(sel>=0?P.clues[sel].x:[]);
+ const lab=(k,v)=>`<div class="lab k${k}${v?' v':''}" style="grid-template-rows:repeat(${n},${s}px);">${[...P.cats[k].i.keys()].map(p=>`<span class="${on.has(k*n+p)?'on':''}" style="${z?'font-size:15px':''}">${P.cats[k].i[p][0]}</span>`).join('')}</div>`;
+ let h=`<div style="grid-area:1/1/3/3">${z?mini(L):''}</div>`;
+ cols.forEach((k,i)=>h+=`<div class="cat k${k}" style="grid-area:1/${i+3}">${P.cats[k].k}</div><div style="grid-area:2/${i+3};position:relative">${lab(k,1).replace('style="','style="position:absolute;inset:0;padding:0 1px;')}</div>`);
+ rows.forEach((r,ri)=>{h+=`<div class="cat v k${r}" style="grid-area:${ri+3}/1">${P.cats[r].k}</div><div style="grid-area:${ri+3}/2;display:grid">${lab(r,0).replace('style="','style="align-content:center;')}</div>`;
+  cols.forEach((k,ci)=>{if(r&&k>=r)return;h+=`<div class="b" style="grid-area:${ri+3}/${ci+3};grid-template:repeat(${n},${s}px)/repeat(${n},${s}px)">`;
+   for(let a=0;a<n;a++)for(let b=0;b<n;b++)h+=`<button class="c" data-i="${r*n+a}" data-j="${k*n+b}"></button>`;h+='</div>'})});
+ g.innerHTML=h;cells=[...g.querySelectorAll('.c')];
+ $('whole').hidden=direct||!z;
+ $('say').hidden=direct;$('say').textContent=z?`${P.cats[z[0]].k} × ${P.cats[z[1]].k}. Blockwechsel links oben.`:'Tippe auf einen Block, um ihn groß zu öffnen.';
+ paint()}
+function mini(L){const n=P.s;eff();return`<div class="mini" style="grid-template:repeat(${L.rows.length},1fr)/repeat(${L.cols.length},1fr);height:100%">`+L.rows.map((r,y)=>L.cols.map((k,x)=>{if(r&&k>=r)return'';let q=0;for(let a=0;a<n;a++)for(let b=0;b<n;b++)q+=E[(r*n+a)*N+k*n+b]==2;return`<button data-z="${r},${k}" aria-pressed="${zoom.join()==r+','+k}" aria-label="Block ${P.cats[r].k} und ${P.cats[k].k}" style="grid-area:${y+1}/${x+1};--p:${q/n*100}%"></button>`}).join('')).join('')+'</div>'}
+const X='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',Y='<svg viewBox="0 0 24 24"><path d="M4 13l5.500 5.500L20 6"/></svg>',D='<svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>';
+const wrong=()=>{const w=[];for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if(M[i*N+j]&&M[i*N+j]!=P.X[i*N+j])w.push(i+','+j);return w};
+function paint(){eff();const w=S.set.live?new Set(wrong()):bad,f=new Set(sel>=0?pairs(sel).map(String):[]),h=new Set(tip?tip.cells.map(([i,j])=>i<j?i+','+j:j+','+i):[]),tg=S.set.tg;
+ for(const c of cells){const i=+c.dataset.i,j=+c.dataset.j,v=E[i*N+j],k=i<j?i+','+j:j+','+i,u=M[i*N+j];
+  const cl='c'+(v==2?' y':v?u?' x':' a':'')+(f.has(k)?' f':'')+(w.has(k)?' w':'')+(h.has(k)?' h':'');
+  if(c.className!=cl||c.dataset.s!=v+'|'+tg){c.className=cl;c.dataset.s=v+'|'+tg;c.innerHTML=v==2?tg?X:Y:v?tg?D:X:'';
+   c.setAttribute('aria-label',`${P.cats[i/P.s|0].i[i%P.s][0]} und ${P.cats[j/P.s|0].i[j%P.s][0]}: ${['offen','ausgeschlossen','passt'][v]}`)}}
+ $('undo').disabled=!hist.length;
+ const m=$('g').querySelector('.mini');if(m)m.outerHTML=mini(layout())}
+const setM=(i,j,v)=>{M[i*N+j]=M[j*N+i]=v};
+const push=()=>{hist.push(enc(M));if(hist.length>300)hist.shift()};
+function after(){G.m=enc(M);save();bad.clear();closeTip();paint();
+ if(solved(P,E)){if(!wrong().length)win();else toast('Alles ausgefüllt, aber etwas stimmt noch nicht. „Prüfen“ zeigt dir wo.')}}
+function tap(i,j){const u=M[i*N+j],v=E[i*N+j];if(v&&!u)return toast('Hier ist schon ein Treffer in der Reihe oder Spalte.');
+ push();setM(i,j,(u+1)%3);
+ try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}after()}
+let dr=null;const at=e=>{const t=document.elementFromPoint(e.clientX,e.clientY);return t&&t.closest('.c')};
+$('zone').addEventListener('pointerdown',e=>{const c=e.target.closest('.c');if(!c||e.button)return;dr={c,on:0};try{$('zone').setPointerCapture(e.pointerId)}catch(x){}});
+$('zone').addEventListener('pointermove',e=>{if(!dr||!direct&&!zoom)return;const c=at(e);if(!c||c==dr.c&&!dr.on)return;
+ const q=(c,f)=>{const i=+c.dataset.i,j=+c.dataset.j;if(M[i*N+j]==(f?0:1)&&(f?!E[i*N+j]:1))setM(i,j,f)};
+ if(!dr.on){dr.on=1;push();dr.f=M[+dr.c.dataset.i*N+ +dr.c.dataset.j]==1?0:1;q(dr.c,dr.f)}q(c,dr.f);paint()});
+$('zone').addEventListener('pointerup',()=>{if(!dr)return;const d=dr;dr=null;const i=+d.c.dataset.i,j=+d.c.dataset.j;
+ if(!direct&&!zoom){zoomTo(i,j);return draw()}
+ if(d.on){if(hist[hist.length-1]==enc(M))hist.pop();after()}else tap(i,j)});
+$('zone').addEventListener('pointercancel',()=>{if(dr&&dr.on)after();dr=null});
+$('zone').addEventListener('click',e=>{const m=e.target.closest('[data-z]'),c=e.target.closest('.c');if(m){zoom=m.dataset.z.split(',').map(Number);return draw()}
+ if(c&&e.detail==0){const i=+c.dataset.i,j=+c.dataset.j;if(!direct&&!zoom){zoomTo(i,j);draw()}else tap(i,j)}});
+$('undo').onclick=()=>{if(hist.length){M=Uint8Array.from(hist.pop(),Number);G.m=enc(M);save();bad.clear();closeTip();paint()}};
+$('whole').onclick=()=>{zoom=null;draw()};
+function showBad(w){bad=new Set(w);if(zoom&&!w.some(k=>inBlock(...k.split(',').map(Number))))zoom=blockOf(...w[0].split(',').map(Number));draw()}
+$('check').onclick=()=>{const w=wrong();if(!w.length)return toast(M.some(v=>v)?'Bisher ist alles richtig.':'Noch nichts eingetragen.');showBad(w);toast(w.length==1?'Eine Markierung ist falsch.':w.length+' Markierungen sind falsch.')};
+$('hint').onclick=()=>{const w=wrong();if(w.length){showBad(w);return toast('Korrigiere zuerst, was rot markiert ist.')}
+ $('toast').hidden=true;eff();const h=deduce(P,E.slice(),P.clues,true);if(!h)return;
+ tip=h;G.h++;sel=h.clue===undefined?-1:h.clue;if(!direct&&!h.cells.some(([i,j])=>inBlock(i,j)))zoomTo(h.cells[0][0],h.cells[0][1]);
+ const t=$('tip').querySelector('p');t.textContent=h.text+(h.clue===undefined?'':' „'+P.txt[h.clue]+'“');$('tip').hidden=false;$('clues').hidden=true;clues();draw()};
+function closeTip(){if(!tip)return;tip=null;$('tip').hidden=true;$('clues').hidden=false}
+$('tipno').onclick=()=>{closeTip();paint()};
+$('tipgo').onclick=()=>{const c=tip.cells;push();c.forEach(x=>setM(...x));after()};
+function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tw);tw=setTimeout(()=>$('toast').hidden=true,2600)}
+function win(){const id=P.id,[t,d,k]=id.split('|'),n=P.s;if(!S.won[id]){S.won[id]=G.t||1;S.done[t+'|'+d]=(S.done[t+'|'+d]||0)+1;if(!k.startsWith('tag'))S.next[t+'|'+d]=Math.max(S.next[t+'|'+d]||1,+k+1)}
+ $('wt').textContent=`${label(id)} in ${time(G.t)}, ${G.h==0?'ganz ohne Tipps':G.h==1?'mit einem Tipp':'mit '+G.h+' Tipps'}.`;
+ $('sol').innerHTML='<tr>'+P.cats.map(c=>`<th>${c.k}</th>`).join('')+'</tr>'+[...Array(n).keys()].map(p=>'<tr>'+P.cats.map((c,q)=>`<td>${c.i[P.sol[q][p]][0]}</td>`).join('')+'</tr>').join('');
+ delete S.saves[id];S.last=null;S.open=0;save();$('toast').hidden=true;$('win').showModal()}
+$('next').onclick=()=>{const[t,d]=P.id.split('|');$('win').close();start(nextId(t,d))};
+$('home2').onclick=()=>$('win').close();
+$('win').addEventListener('close',()=>{if(!S.open)home()});
+$('back').onclick=home;
+const SW=[['auto','Automatische Kreuze','Ein Häkchen füllt Zeile und Spalte'],['live','Fehler sofort zeigen','Falsche Markierungen werden rot'],['tg','X und – statt Häkchen und Kreuz','X heißt passt, – heißt ausgeschlossen']];
+const sws=()=>$('sws').innerHTML=SW.map(([k,a,b])=>`<button class="sw" data-k="${k}" aria-pressed="${!!S.set[k]}"><span>${a}<small>${b}</small></span><i></i></button>`).join('');
+$('sws').onclick=e=>{const b=e.target.closest('button');if(b){S.set[b.dataset.k]^=1;save();sws();paint()}};
+$('menu').onclick=()=>{sws();$('set').showModal()};
+$('how').onclick=()=>{$('set').close();$('help').showModal()};
+$('reset').onclick=()=>{push();M.fill(0);G.ok=[];G.m=enc(M);save();$('set').close();closeTip();sel=-1;bad.clear();clues();draw();toast('Zurückgesetzt. „Rückgängig“ holt deine Eintragungen wieder.')};
+$('other').onclick=()=>{const[t,d,k]=P.id.split('|');if(!k.startsWith('tag')){delete S.saves[P.id];S.next[t+'|'+d]=+k+1}$('set').close();start(nextId(t,d))};
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+setInterval(()=>{if(P&&S.open&&!document.hidden&&!document.querySelector('dialog[open]')){G.t++;$('clock').textContent=time(G.t);if(G.t%5==0)save()}},1000);
+addEventListener('resize',()=>draw());
+if(S.open&&S.last&&S.saves[S.last])start(S.last);else home();
+}
+</script></body></html>
