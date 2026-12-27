@@ -1,0 +1,27 @@
+name: Serverpfad prüfen
+
+# Nur lesen: Meldet, ob erwartete Dateien und Ordner im Verzeichnis SFTP_PATH liegen. Keine Inhalte.
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  pfad:
+    runs-on: ubuntu-latest
+    env:
+      SFTP_HOST: ${{ secrets.SFTP_HOST }}
+      SFTP_USER: ${{ secrets.SFTP_USER }}
+      LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+      SFTP_PATH: ${{ secrets.SFTP_PATH }}
+    steps:
+      - name: Vorhandensein prüfen
+        run: |
+          command -v lftp >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq lftp >/dev/null; }
+          da() { lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST" -e "set cmd:fail-exit yes; set sftp:auto-confirm yes; set net:max-retries 2; cd \"$SFTP_PATH\"; cls -1a \"$2\"; bye" 2>/dev/null | grep -qx "$3" && echo "ERGEBNIS ja   $1" || echo "ERGEBNIS nein $1"; }
+          da "Ordner logicals im Zielverzeichnis" "./" "\(\./\)\?logicals/\?"
+          da "Ordner hrc im Zielverzeichnis" "./" "\(\./\)\?hrc/\?"
+          da "htaccess im Zielverzeichnis" "./" "\(\./\)\?\.htaccess"
+          da "Unterordner fxmy im Zielverzeichnis" "./" "\(\./\)\?fxmy/\?"
+          da "Ordner hrc in fxmy" "fxmy/" "fxmy/hrc/\?"
+          da "htaccess in fxmy" "fxmy/" "fxmy/\.htaccess"
