@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eceeec,#151815);--card:light-dark(#fff,#222722);--ink:light-dark(#1d211d,#e9eee9);--mut:light-dark(#5b625b,#a3aca3);--line:light-dark(#d3dad3,#3a423a);--sage:#7f9f7f;--deep:light-dark(#3f5a3f,#a9c6a9);--soft:light-dark(#eef3ee,#2b332b);--red:light-dark(#c2402c,#ff8d78);--sun:#f3c64b;
---c0:light-dark(#d5e3d5,#344834);--c1:light-dark(#f7e4b0,#54451c);--c2:light-dark(#cfe0ee,#26404f);--c3:light-dark(#efd5dc,#523039)}
+--c0:light-dark(#d5e3d5,#344834);--c1:light-dark(#f7e4b0,#54451c);--c2:light-dark(#cfe0ee,#26404f);--c3:light-dark(#efd5dc,#523039);--c4:light-dark(#dcd6ee,#3f3860)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}
@@ -47,7 +47,7 @@ h1,h2,p{margin:0}
  <section><h2>Schwierigkeit</h2><div id="diff" role="group" aria-label="Schwierigkeit"></div></section>
  <section><h2>Neues Rätsel</h2><div id="themes"></div></section>
  <button class="btn" id="tostats">Meine Ergebnisse</button>
- <footer class="legal"><a href="https://clickdrum.de/impressum/">Impressum</a><a href="https://clickdrum.de/datenschutz/">Datenschutz</a></footer></div>
+ <footer class="legal"><a href="https://clickdrum.de/impressum/">Impressum</a><a href="datenschutz/">Datenschutz</a></footer></div>
 </main>
 
 <style>
@@ -65,7 +65,7 @@ h1,h2,p{margin:0}
  <section class="card" id="lbox"><h2>Zuletzt gelöst</h2><table id="slog"></table></section>
  <section class="card"><h2>Sichern und übertragen</h2><p>Die Datei enthält Ergebnisse, angefangene Rätsel und Einstellungen. Beim Einlesen wird sie mit den Daten auf diesem Gerät zusammengeführt.</p><button class="btn" id="exp">Als Datei sichern</button><button class="btn q" id="impb">Datei einlesen</button><input type="file" id="imp" accept=".json,application/json" hidden></section>
  <section class="card"><h2>Was gespeichert wird</h2><p>Spielstand, Einstellungen und, wenn eingeschaltet, deine Ergebnisse liegen nur im Speicher dieses Browsers. Sie werden nicht an den Server übertragen und nicht ausgewertet. Sie bleiben, bis du sie hier oder im Browser löschst.</p><button class="btn q" id="wipe">Alle Daten löschen</button></section>
- <footer class="legal"><a href="https://clickdrum.de/impressum/">Impressum</a><a href="https://clickdrum.de/datenschutz/">Datenschutz</a></footer></div>
+ <footer class="legal"><a href="https://clickdrum.de/impressum/">Impressum</a><a href="datenschutz/">Datenschutz</a></footer></div>
 </main>
 
 <style>
@@ -84,7 +84,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 .lab span{display:flex;align-items:center;font-size:13px;line-height:1;white-space:nowrap;padding:0 3px;overflow:hidden}
 .lab.v span{padding:5px 0}
 .lab .on{background:#3f5a3f;color:#fff;font-weight:700}
-.k0{background:var(--c0)}.k1{background:var(--c1)}.k2{background:var(--c2)}.k3{background:var(--c3)}
+.k0{background:var(--c0)}.k1{background:var(--c1)}.k2{background:var(--c2)}.k3{background:var(--c3)}.k4{background:var(--c4)}
 .b{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:5px;overflow:hidden}
 .c{background:var(--card);display:grid;place-items:center;border-radius:0}
 .c svg{width:62%;height:62%;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
@@ -139,19 +139,24 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 4px}th{ba
 const nm=(k,s)=>({k,name:1,i:s.split(',').map(x=>[x,x])});
 const it=s=>s.split(',').map(x=>x.split('=')).map(([a,b])=>[a,b]);
 const WER={wer:1,nom:'die Person',dat:'der Person',rel:'die',one:'eine Person',other:'die andere'};
+// g (optional): Kategorien und Personen je Stufe, wenn ein Thema feste Personen hat
 const T=[
-{id:'spiele',n:'Spielenachmittag',d:'Wer spielt was und holt wie viele Punkte?',N:WER,c:[
- nm('Name','Desi,Philip,Harry,Sabine,Nic,Jan'),
+{id:'spiele',g:[[3,4],[3,4],[4,4],[5,4]],n:'Spielenachmittag',d:'Wer spielt was und holt wie viele Punkte?',N:WER,c:[
+ nm('Name','Desi,Philip,Harry,Sabine'),
  {k:'Punkte',v:'holt',t:'',e:' holt',ord:1,lt:'holt weniger Punkte als',gt:'holt mehr Punkte als',adj:'holt genau 10 Punkte weniger als',i:it('10 P.=10 Punkte,20 P.=20 Punkte,30 P.=30 Punkte,40 P.=40 Punkte,50 P.=50 Punkte,60 P.=60 Punkte')},
- {k:'Spiel',v:'spielt',t:'',e:' spielt',i:it('Schach=Schach,Mühle=Mühle,Dame=Dame,Domino=Domino,Halma=Halma,Skat=Skat')},
- {k:'Snack',v:'knabbert',t:'',e:' knabbert',i:it('Chips=die Chips,Nüsse=die Nüsse,Popcorn=das Popcorn,Kekse=die Kekse,Brezeln=die Brezeln,Trauben=die Trauben')},
- {k:'Figur',v:'nimmt',t:'',e:' nimmt',i:it('rot=die rote Figur,blau=die blaue Figur,gelb=die gelbe Figur,grün=die grüne Figur,weiß=die weiße Figur,schwarz=die schwarze Figur')}]},
-{id:'essen',n:'Familienessen',d:'Wer kocht, wer bringt was mit?',N:WER,c:[
- nm('Name','Desi,Philip,Harry,Sabine,Nic,Jan'),
+ {k:'Spiel',v:'spielt',t:'',e:' spielt',i:it('Schach=Schach,Mühle=Mühle,Dame=Dame,Domino=Domino,Halma=Halma,Skat=Skat,Rommé=Rommé,Go=Go')},
+ {k:'Snack',v:'knabbert',t:'',e:' knabbert',i:it('Chips=die Chips,Nüsse=die Nüsse,Popcorn=das Popcorn,Kekse=die Kekse,Brezeln=die Brezeln,Trauben=die Trauben,Oliven=die Oliven,Datteln=die Datteln')},
+ {k:'Figur',v:'nimmt',t:'',e:' nimmt',i:it('rot=die rote Figur,blau=die blaue Figur,gelb=die gelbe Figur,grün=die grüne Figur,weiß=die weiße Figur,schwarz=die schwarze Figur')},
+ {k:'Getränk',v:'trinkt',t:'',e:' trinkt',i:it('Kakao=den Kakao,Limo=die Limo,Tee=den Tee,Saft=den Saft,Kaffee=den Kaffee,Wasser=das Wasser,Eistee=den Eistee')},
+ {k:'Platz',v:'sitzt',t:'',e:' sitzt',i:it('Sofa=auf dem Sofa,Sessel=im Sessel,Teppich=auf dem Teppich,Hocker=auf dem Hocker,Bank=auf der Bank,Kissen=auf dem Kissen')}]},
+{id:'essen',g:[[3,4],[3,4],[4,4],[5,4]],n:'Familienessen',d:'Wer kocht, wer bringt was mit?',N:WER,c:[
+ nm('Name','Desi,Philip,Harry,Sabine'),
  {k:'Ankunft',v:'kommt',t:'',e:' kommt',ord:1,lt:'kommt früher als',gt:'kommt später als',adj:'kommt genau eine Viertelstunde vor',dat:1,i:it('17:30=um 17:30 Uhr,17:45=um 17:45 Uhr,18:00=um 18:00 Uhr,18:15=um 18:15 Uhr,18:30=um 18:30 Uhr,18:45=um 18:45 Uhr')},
- {k:'Gericht',v:'kocht',t:'',e:' kocht',i:it('Braten=den Braten,Lasagne=die Lasagne,Suppe=die Suppe,Auflauf=den Auflauf,Knödel=die Knödel,Gulasch=das Gulasch')},
+ {k:'Gericht',v:'kocht',t:'',e:' kocht',i:it('Braten=den Braten,Lasagne=die Lasagne,Suppe=die Suppe,Auflauf=den Auflauf,Knödel=die Knödel,Gulasch=das Gulasch,Pizza=die Pizza,Risotto=das Risotto')},
  {k:'Getränk',v:'trinkt',t:'',e:' trinkt',i:it('Wasser=das Wasser,Saft=den Saft,Wein=den Wein,Bier=das Bier,Schorle=die Schorle,Tee=den Tee')},
- {k:'Dabei',v:'bringt',t:' mit',e:' mitbringt',i:it('Blumen=die Blumen,Kuchen=den Kuchen,Brot=das Brot,Salat=den Salat,Eis=das Eis,Pralinen=die Pralinen')}]},
+ {k:'Dabei',v:'bringt',t:' mit',e:' mitbringt',i:it('Blumen=die Blumen,Kuchen=den Kuchen,Brot=das Brot,Salat=den Salat,Eis=das Eis,Pralinen=die Pralinen,Käse=den Käse,Spiele=die Spiele')},
+ {k:'Aufgabe',v:'übernimmt',t:'',e:' übernimmt',i:it('Tisch=das Tischdecken,Abwasch=den Abwasch,Einkauf=den Einkauf,Musik=die Musik,Kerzen=die Kerzen,Müll=den Müll')},
+ {k:'Nachtisch',v:'isst',t:'',e:' isst',i:it('Pudding=den Pudding,Tiramisu=das Tiramisu,Sorbet=das Sorbet,Strudel=den Strudel,Obst=das Obst,Waffeln=die Waffeln')}]},
 {id:'hunde',n:'Hundewiese',d:'Wer führt welchen Hund wann aus?',N:WER,c:[
  nm('Name','Anna,Ben,Clara,David,Emil,Frieda'),
  {k:'Uhrzeit',v:'kommt',t:'',e:' kommt',ord:1,lt:'kommt früher als',gt:'kommt später als',adj:'kommt genau eine Stunde vor',dat:1,i:it('8 Uhr=um 8 Uhr,9 Uhr=um 9 Uhr,10 Uhr=um 10 Uhr,11 Uhr=um 11 Uhr,12 Uhr=um 12 Uhr,13 Uhr=um 13 Uhr')},
@@ -206,6 +211,8 @@ const DIFF=[
  {n:'Mittel',c:3,s:5,w:{pos:1,neg:3,either:2,neither:3,less:3,adj:2,cross:1},maxPos:2,maxCross:1},
  {n:'Schwer',c:4,s:4,w:{pos:1,neg:3,either:2,neither:3,less:3,adj:2,cross:2},maxPos:2,maxCross:2},
  {n:'Knifflig',c:4,s:5,w:{pos:1,neg:3,either:2,neither:3,less:4,adj:2,cross:3},maxPos:2,maxCross:3}];
+
+const size=(th,d)=>th.g?{...DIFF[d],c:th.g[d][0],s:th.g[d][1]}:DIFF[d];
 
 // ---------- Zufall mit festem Startwert ----------
 function rng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}
@@ -273,7 +280,7 @@ const solved=(P,K)=>{const n=P.s,N=n*P.cats.length;for(let i=0;i<n;i++)for(let k
 
 // ---------- Rätsel erzeugen ----------
 function make(id){
- const[tid,di]=id.split('|'),th=T.find(t=>t.id==tid),D=DIFF[+di],r=rng(id),n=D.s;
+ const[tid,di]=id.split('|'),th=T.find(t=>t.id==tid),D=size(th,+di),r=rng(id),n=D.s;
  const cats=[th.c[0],th.c[1],...shuf(th.c.slice(2),r).slice(0,D.c-2)].map(c=>{const o={...c};
   if(c.ord){const s=r()*(c.i.length-n+1)|0;o.i=c.i.slice(s,s+n)}else o.i=shuf(c.i,r).slice(0,n);return o});
  const c=cats.length,N=n*c,P={id,th,d:+di,N:th.N,s:n,cats};
@@ -309,7 +316,8 @@ function clean(o){const s=blank();if(!o||typeof o!='object')return s;const E=x=>
  for(const[k,v]of E(o.next))if(okId(k+'|1')&&num(v)>0)s.next[k]=num(v,999999);
  for(const[k,v]of E(o.won))if(okId(k))s.won[k]=num(v)||1;
  for(const[k,v]of E(o.meta))if(s.won[k]&&v)s.meta[k]={h:num(v.h,999),d:/^\d{4}-\d\d-\d\d$/.test(v.d)?v.d:''};
- for(const[k,v]of E(o.saves))if(okId(k)&&v)s.saves[k]={m:/^[012]*$/.test(v.m)?String(v.m):'',ok:Array.isArray(v.ok)?v.ok.map(x=>num(x,99)):[],t:num(v.t),h:num(v.h,999)};
+ // Themen mit fester Personenzahl: Ältere Spielstände passen nicht mehr zum Raster
+ for(const[k,v]of E(o.saves))if(okId(k)&&v&&(v.v==2||!T.find(t=>t.id==k.split('|')[0]).g))s.saves[k]={...(v.v==2?{v:2}:{}),m:/^[012]*$/.test(v.m)?String(v.m):'',ok:Array.isArray(v.ok)?v.ok.map(x=>num(x,99)):[],t:num(v.t),h:num(v.h,999)};
  s.diff=num(o.diff,3);s.last=s.saves[o.last]?o.last:null;s.open=o.open&&s.last?1:0;s.seen=o.seen?1:0;
  // Ältere Stände ohne Schalter: Vorhandene Ergebnisse bleiben erhalten
  s.stat=(o.stat===undefined?Object.keys(s.won).length:o.stat)?1:0;
@@ -341,7 +349,7 @@ function home(){S.open=0;save();P=null;$('game').hidden=true;$('stats').hidden=t
  $('lead').innerHTML=(l?`<button data-id="${S.last}">${ART[S.last.split('|')[0]]}<span><b>Weiterspielen</b><small>${label(S.last)}, ${time(l.t)}</small></span></button>`:'')+
  `<button data-id="${dl}">${ART[dl.split('|')[0]]}<span><b>Rätsel des Tages</b><small>${S.won[dl]?'Gelöst in '+time(S.won[dl]):label(dl)}</small></span></button>`;
  $('diff').innerHTML=DIFF.map((d,i)=>`<button data-d="${i}" aria-pressed="${i==S.diff}">${d.n}<small>${d.c}×${d.s}</small></button>`).join('');
- $('themes').innerHTML=T.map(t=>{const n=Object.keys(S.won).filter(k=>k.startsWith(t.id+'|'+S.diff+'|')).length;return`<button data-t="${t.id}">${ART[t.id]}<div><b>${t.n}</b><small>${t.d}</small>${n?`<i>${n} gelöst</i>`:''}</div></button>`}).join('')}
+ $('themes').innerHTML=T.map(t=>{const q=size(t,S.diff),n=Object.keys(S.won).filter(k=>k.startsWith(t.id+'|'+S.diff+'|')).length;return`<button data-t="${t.id}">${ART[t.id]}<div><b>${t.n}</b><small>${t.d}</small>${q.c!=DIFF[S.diff].c||q.s!=DIFF[S.diff].s?`<small>Raster ${q.c}×${q.s}</small>`:''}${n?`<i>${n} gelöst</i>`:''}</div></button>`}).join('')}
 $('lead').onclick=e=>{const b=e.target.closest('button');if(b)start(b.dataset.id)};
 $('diff').onclick=e=>{const b=e.target.closest('button');if(b){fresh=0;S.diff=+b.dataset.d;home()}};
 const nextId=(t,d)=>t+'|'+d+'|'+(S.next[t+'|'+d]||1);
@@ -376,7 +384,7 @@ $('imp').onchange=async()=>{const f=$('imp').files[0];$('imp').value='';if(!f)re
 let P,N,M,E,G,hist,zoom,direct,sel=-1,tip=null,bad=new Set(),tw,cells=[];
 const enc=m=>m.join('');
 function start(id){fresh=0;P=make(id);N=P.s*P.cats.length;
- G=S.saves[id]||(S.saves[id]={m:'',ok:[],t:0,h:0});
+ G=S.saves[id]||(S.saves[id]={m:'',ok:[],t:0,h:0,...(P.th.g?{v:2}:{})});
  M=G.m.length==N*N?Uint8Array.from(G.m,Number):new Uint8Array(N*N);
  hist=[];zoom=null;sel=-1;tip=null;bad.clear();S.last=id;S.open=1;
  const ks=Object.keys(S.saves);if(ks.length>40)delete S.saves[ks.find(k=>k!=id)];
@@ -404,7 +412,7 @@ function draw(){if(!P)return;const n=P.s,c=P.cats.length,wide=innerWidth>=820,L=
  const s=z?Math.min(fit(1,1,lw),54,wide?99:Math.floor((innerHeight*.56-150)/n)):Math.min(big,wide?46:40),bw=s*n+n+1;
  const g=$('g');g.style.gridTemplate=`18px ${lw}px repeat(${rows.length},${bw}px) / 18px ${lw}px repeat(${cols.length},${bw}px)`;
  const on=new Set(sel>=0?P.clues[sel].x:[]);
- const lab=(k,v)=>`<div class="lab k${k}${v?' v':''}" style="grid-template-rows:repeat(${n},${s}px);">${[...P.cats[k].i.keys()].map(p=>`<span class="${on.has(k*n+p)?'on':''}" style="${z?'font-size:15px':''}">${P.cats[k].i[p][0]}</span>`).join('')}</div>`;
+ const lab=(k,v)=>`<div class="lab k${k}${v?' v':''}" style="grid-template-rows:repeat(${n},${s}px);">${[...P.cats[k].i.keys()].map(p=>`<span class="${on.has(k*n+p)?'on':''}" style="font-size:${z?15:Math.min(13,s-1)}px">${P.cats[k].i[p][0]}</span>`).join('')}</div>`;
  let h=`<div style="grid-area:1/1/3/3">${z?mini(L):''}</div>`;
  cols.forEach((k,i)=>h+=`<div class="cat k${k}" style="grid-area:1/${i+3}">${P.cats[k].k}</div><div style="grid-area:2/${i+3};position:relative">${lab(k,1).replace('style="','style="position:absolute;inset:0;padding:0 1px;')}</div>`);
  rows.forEach((r,ri)=>{h+=`<div class="cat v k${r}" style="grid-area:${ri+3}/1">${P.cats[r].k}</div><div style="grid-area:${ri+3}/2;display:grid">${lab(r,0).replace('style="','style="align-content:center;')}</div>`;

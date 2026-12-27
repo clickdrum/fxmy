@@ -4,19 +4,24 @@
 const nm=(k,s)=>({k,name:1,i:s.split(',').map(x=>[x,x])});
 const it=s=>s.split(',').map(x=>x.split('=')).map(([a,b])=>[a,b]);
 const WER={wer:1,nom:'die Person',dat:'der Person',rel:'die',one:'eine Person',other:'die andere'};
+// g (optional): Kategorien und Personen je Stufe, wenn ein Thema feste Personen hat
 const T=[
-{id:'spiele',n:'Spielenachmittag',d:'Wer spielt was und holt wie viele Punkte?',N:WER,c:[
- nm('Name','Desi,Philip,Harry,Sabine,Nic,Jan'),
+{id:'spiele',g:[[3,4],[3,4],[4,4],[5,4]],n:'Spielenachmittag',d:'Wer spielt was und holt wie viele Punkte?',N:WER,c:[
+ nm('Name','Desi,Philip,Harry,Sabine'),
  {k:'Punkte',v:'holt',t:'',e:' holt',ord:1,lt:'holt weniger Punkte als',gt:'holt mehr Punkte als',adj:'holt genau 10 Punkte weniger als',i:it('10 P.=10 Punkte,20 P.=20 Punkte,30 P.=30 Punkte,40 P.=40 Punkte,50 P.=50 Punkte,60 P.=60 Punkte')},
- {k:'Spiel',v:'spielt',t:'',e:' spielt',i:it('Schach=Schach,Mühle=Mühle,Dame=Dame,Domino=Domino,Halma=Halma,Skat=Skat')},
- {k:'Snack',v:'knabbert',t:'',e:' knabbert',i:it('Chips=die Chips,Nüsse=die Nüsse,Popcorn=das Popcorn,Kekse=die Kekse,Brezeln=die Brezeln,Trauben=die Trauben')},
- {k:'Figur',v:'nimmt',t:'',e:' nimmt',i:it('rot=die rote Figur,blau=die blaue Figur,gelb=die gelbe Figur,grün=die grüne Figur,weiß=die weiße Figur,schwarz=die schwarze Figur')}]},
-{id:'essen',n:'Familienessen',d:'Wer kocht, wer bringt was mit?',N:WER,c:[
- nm('Name','Desi,Philip,Harry,Sabine,Nic,Jan'),
+ {k:'Spiel',v:'spielt',t:'',e:' spielt',i:it('Schach=Schach,Mühle=Mühle,Dame=Dame,Domino=Domino,Halma=Halma,Skat=Skat,Rommé=Rommé,Go=Go')},
+ {k:'Snack',v:'knabbert',t:'',e:' knabbert',i:it('Chips=die Chips,Nüsse=die Nüsse,Popcorn=das Popcorn,Kekse=die Kekse,Brezeln=die Brezeln,Trauben=die Trauben,Oliven=die Oliven,Datteln=die Datteln')},
+ {k:'Figur',v:'nimmt',t:'',e:' nimmt',i:it('rot=die rote Figur,blau=die blaue Figur,gelb=die gelbe Figur,grün=die grüne Figur,weiß=die weiße Figur,schwarz=die schwarze Figur')},
+ {k:'Getränk',v:'trinkt',t:'',e:' trinkt',i:it('Kakao=den Kakao,Limo=die Limo,Tee=den Tee,Saft=den Saft,Kaffee=den Kaffee,Wasser=das Wasser,Eistee=den Eistee')},
+ {k:'Platz',v:'sitzt',t:'',e:' sitzt',i:it('Sofa=auf dem Sofa,Sessel=im Sessel,Teppich=auf dem Teppich,Hocker=auf dem Hocker,Bank=auf der Bank,Kissen=auf dem Kissen')}]},
+{id:'essen',g:[[3,4],[3,4],[4,4],[5,4]],n:'Familienessen',d:'Wer kocht, wer bringt was mit?',N:WER,c:[
+ nm('Name','Desi,Philip,Harry,Sabine'),
  {k:'Ankunft',v:'kommt',t:'',e:' kommt',ord:1,lt:'kommt früher als',gt:'kommt später als',adj:'kommt genau eine Viertelstunde vor',dat:1,i:it('17:30=um 17:30 Uhr,17:45=um 17:45 Uhr,18:00=um 18:00 Uhr,18:15=um 18:15 Uhr,18:30=um 18:30 Uhr,18:45=um 18:45 Uhr')},
- {k:'Gericht',v:'kocht',t:'',e:' kocht',i:it('Braten=den Braten,Lasagne=die Lasagne,Suppe=die Suppe,Auflauf=den Auflauf,Knödel=die Knödel,Gulasch=das Gulasch')},
+ {k:'Gericht',v:'kocht',t:'',e:' kocht',i:it('Braten=den Braten,Lasagne=die Lasagne,Suppe=die Suppe,Auflauf=den Auflauf,Knödel=die Knödel,Gulasch=das Gulasch,Pizza=die Pizza,Risotto=das Risotto')},
  {k:'Getränk',v:'trinkt',t:'',e:' trinkt',i:it('Wasser=das Wasser,Saft=den Saft,Wein=den Wein,Bier=das Bier,Schorle=die Schorle,Tee=den Tee')},
- {k:'Dabei',v:'bringt',t:' mit',e:' mitbringt',i:it('Blumen=die Blumen,Kuchen=den Kuchen,Brot=das Brot,Salat=den Salat,Eis=das Eis,Pralinen=die Pralinen')}]},
+ {k:'Dabei',v:'bringt',t:' mit',e:' mitbringt',i:it('Blumen=die Blumen,Kuchen=den Kuchen,Brot=das Brot,Salat=den Salat,Eis=das Eis,Pralinen=die Pralinen,Käse=den Käse,Spiele=die Spiele')},
+ {k:'Aufgabe',v:'übernimmt',t:'',e:' übernimmt',i:it('Tisch=das Tischdecken,Abwasch=den Abwasch,Einkauf=den Einkauf,Musik=die Musik,Kerzen=die Kerzen,Müll=den Müll')},
+ {k:'Nachtisch',v:'isst',t:'',e:' isst',i:it('Pudding=den Pudding,Tiramisu=das Tiramisu,Sorbet=das Sorbet,Strudel=den Strudel,Obst=das Obst,Waffeln=die Waffeln')}]},
 {id:'hunde',n:'Hundewiese',d:'Wer führt welchen Hund wann aus?',N:WER,c:[
  nm('Name','Anna,Ben,Clara,David,Emil,Frieda'),
  {k:'Uhrzeit',v:'kommt',t:'',e:' kommt',ord:1,lt:'kommt früher als',gt:'kommt später als',adj:'kommt genau eine Stunde vor',dat:1,i:it('8 Uhr=um 8 Uhr,9 Uhr=um 9 Uhr,10 Uhr=um 10 Uhr,11 Uhr=um 11 Uhr,12 Uhr=um 12 Uhr,13 Uhr=um 13 Uhr')},
@@ -71,6 +76,8 @@ const DIFF=[
  {n:'Mittel',c:3,s:5,w:{pos:1,neg:3,either:2,neither:3,less:3,adj:2,cross:1},maxPos:2,maxCross:1},
  {n:'Schwer',c:4,s:4,w:{pos:1,neg:3,either:2,neither:3,less:3,adj:2,cross:2},maxPos:2,maxCross:2},
  {n:'Knifflig',c:4,s:5,w:{pos:1,neg:3,either:2,neither:3,less:4,adj:2,cross:3},maxPos:2,maxCross:3}];
+
+const size=(th,d)=>th.g?{...DIFF[d],c:th.g[d][0],s:th.g[d][1]}:DIFF[d];
 
 // ---------- Zufall mit festem Startwert ----------
 function rng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}
@@ -138,7 +145,7 @@ const solved=(P,K)=>{const n=P.s,N=n*P.cats.length;for(let i=0;i<n;i++)for(let k
 
 // ---------- Rätsel erzeugen ----------
 function make(id){
- const[tid,di]=id.split('|'),th=T.find(t=>t.id==tid),D=DIFF[+di],r=rng(id),n=D.s;
+ const[tid,di]=id.split('|'),th=T.find(t=>t.id==tid),D=size(th,+di),r=rng(id),n=D.s;
  const cats=[th.c[0],th.c[1],...shuf(th.c.slice(2),r).slice(0,D.c-2)].map(c=>{const o={...c};
   if(c.ord){const s=r()*(c.i.length-n+1)|0;o.i=c.i.slice(s,s+n)}else o.i=shuf(c.i,r).slice(0,n);return o});
  const c=cats.length,N=n*c,P={id,th,d:+di,N:th.N,s:n,cats};
