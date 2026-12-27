@@ -1,6 +1,6 @@
 name: Serverpfad prüfen
 
-# Nur lesen: Meldet, ob erwartete Dateien und Ordner im Verzeichnis SFTP_PATH liegen. Keine Inhalte.
+# Nur lesen: Zeigt die Datei- und Ordnernamen im Verzeichnis SFTP_PATH. Keine Inhalte.
 on: workflow_dispatch
 
 permissions:
@@ -15,13 +15,7 @@ jobs:
       LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
       SFTP_PATH: ${{ secrets.SFTP_PATH }}
     steps:
-      - name: Vorhandensein prüfen
+      - name: Namen im Zielverzeichnis auflisten
         run: |
           command -v lftp >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq lftp >/dev/null; }
-          da() { lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST" -e "set cmd:fail-exit yes; set sftp:auto-confirm yes; set net:max-retries 2; cd \"$SFTP_PATH\"; cls -1a \"$2\"; bye" 2>/dev/null | grep -qx "$3" && echo "ERGEBNIS ja   $1" || echo "ERGEBNIS nein $1"; }
-          da "Ordner logicals im Zielverzeichnis" "./" "\(\./\)\?logicals/\?"
-          da "Ordner hrc im Zielverzeichnis" "./" "\(\./\)\?hrc/\?"
-          da "htaccess im Zielverzeichnis" "./" "\(\./\)\?\.htaccess"
-          da "Unterordner fxmy im Zielverzeichnis" "./" "\(\./\)\?fxmy/\?"
-          da "Ordner hrc in fxmy" "fxmy/" "fxmy/hrc/\?"
-          da "htaccess in fxmy" "fxmy/" "fxmy/\.htaccess"
+          lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST" -e "set sftp:auto-confirm yes; set net:max-retries 2; cd \"$SFTP_PATH\"; echo START; cls -la; echo ENDE; bye" 2>&1
