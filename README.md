@@ -19,6 +19,5 @@ Unter Settings > Secrets and variables > Actions:
 
 ## Gut zu wissen
 - Gelöscht wird nur innerhalb der Projektordner. Ein hier entfernter Ordner bleibt auf dem Server liegen und muss dort von Hand gelöscht werden.
-- `.htaccess` und `.htpasswd` werden weder hochgeladen noch gelöscht.
-- fxmy.de leitet sonst auf clickdrum.de weiter. Betrifft das auch einen Projektordner, schlägt der Schritt „Erreichbarkeit prüfen“ fehl.
-- Leitet ein neuer Projektordner weiter, unter Actions den Workflow „Ordner von der Weiterleitung ausnehmen“ mit dem Ordnernamen starten. Er sichert die `.htaccess` als `.htaccess.vorher` und nimmt die Änderung zurück, wenn danach etwas nicht stimmt.
+- fxmy.de leitet auf clickdrum.de weiter. Jeder Projektordner braucht deshalb eine eigene `.htaccess` mit `RewriteEngine On` (Vorlage: `projekte/logicals/.htaccess`).
+- Eine `.htaccess` aus dem Repo überschreibt die auf dem Server. Ohne eine im Repo bleibt die auf dem Server unverändert.

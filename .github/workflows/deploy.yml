@@ -43,8 +43,12 @@ jobs:
           for d in projekte/*/; do
             n=$(basename "$d")
             echo "== $n"
-            # --delete wirkt nur innerhalb des jeweiligen Projektordners, .ht*-Dateien bleiben unberührt
+            # --delete wirkt nur innerhalb des jeweiligen Projektordners, .ht*-Dateien auf dem Server löscht er nie
             lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST" -e "set cmd:fail-exit yes; set sftp:auto-confirm yes; set net:max-retries 2; mirror --reverse --delete --parallel=4 --verbose=1 --exclude-glob .ht* projekte/$n \"${SFTP_PATH%/}/$n\"; bye"
+            # Eine .htaccess wird nur hochgeladen, wenn das Projekt im Repo eine eigene hat
+            if [ -f "projekte/$n/.htaccess" ]; then
+              lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST" -e "set cmd:fail-exit yes; set sftp:auto-confirm yes; set net:max-retries 2; put projekte/$n/.htaccess -o \"${SFTP_PATH%/}/$n/.htaccess\"; bye"
+            fi
           done
 
       - name: Erreichbarkeit prüfen

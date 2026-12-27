@@ -1,0 +1,2 @@
+# Eigene Regeln: Dadurch gilt die Weiterleitung aus dem Hauptverzeichnis (mod_rewrite) hier nicht
+RewriteEngine On
