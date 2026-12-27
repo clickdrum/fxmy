@@ -139,18 +139,19 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 4px}th{ba
 const nm=(k,s)=>({k,name:1,i:s.split(',').map(x=>[x,x])});
 const it=s=>s.split(',').map(x=>x.split('=')).map(([a,b])=>[a,b]);
 const WER={wer:1,nom:'die Person',dat:'der Person',rel:'die',one:'eine Person',other:'die andere'};
-// g (optional): Kategorien und Personen je Stufe, wenn ein Thema feste Personen hat
+// v (optional): Fassung des Themas. Erhöhen, wenn sich Inhalte ändern, damit alte Spielstände verfallen.
+// Bei diesen Themen kommen in je zwei aufeinanderfolgenden Rätseln alle Personen vor.
 const T=[
-{id:'spiele',g:[[3,4],[3,4],[4,4],[5,4]],n:'Spielenachmittag',d:'Wer spielt was und holt wie viele Punkte?',N:WER,c:[
- nm('Name','Desi,Philip,Harry,Sabine'),
+{id:'spiele',v:3,n:'Spielenachmittag',d:'Wer spielt was und holt wie viele Punkte?',N:WER,c:[
+ nm('Name','Desi,Philip,Harry,Sabine,Jan,Nic,Felix,Nathi'),
  {k:'Punkte',v:'holt',t:'',e:' holt',ord:1,lt:'holt weniger Punkte als',gt:'holt mehr Punkte als',adj:'holt genau 10 Punkte weniger als',i:it('10 P.=10 Punkte,20 P.=20 Punkte,30 P.=30 Punkte,40 P.=40 Punkte,50 P.=50 Punkte,60 P.=60 Punkte')},
  {k:'Spiel',v:'spielt',t:'',e:' spielt',i:it('Schach=Schach,Mühle=Mühle,Dame=Dame,Domino=Domino,Halma=Halma,Skat=Skat,Rommé=Rommé,Go=Go')},
  {k:'Snack',v:'knabbert',t:'',e:' knabbert',i:it('Chips=die Chips,Nüsse=die Nüsse,Popcorn=das Popcorn,Kekse=die Kekse,Brezeln=die Brezeln,Trauben=die Trauben,Oliven=die Oliven,Datteln=die Datteln')},
  {k:'Figur',v:'nimmt',t:'',e:' nimmt',i:it('rot=die rote Figur,blau=die blaue Figur,gelb=die gelbe Figur,grün=die grüne Figur,weiß=die weiße Figur,schwarz=die schwarze Figur')},
  {k:'Getränk',v:'trinkt',t:'',e:' trinkt',i:it('Kakao=den Kakao,Limo=die Limo,Tee=den Tee,Saft=den Saft,Kaffee=den Kaffee,Wasser=das Wasser,Eistee=den Eistee')},
  {k:'Platz',v:'sitzt',t:'',e:' sitzt',i:it('Sofa=auf dem Sofa,Sessel=im Sessel,Teppich=auf dem Teppich,Hocker=auf dem Hocker,Bank=auf der Bank,Kissen=auf dem Kissen')}]},
-{id:'essen',g:[[3,4],[3,4],[4,4],[5,4]],n:'Familienessen',d:'Wer kocht, wer bringt was mit?',N:WER,c:[
- nm('Name','Desi,Philip,Harry,Sabine'),
+{id:'essen',v:3,n:'Familienessen',d:'Wer kocht, wer bringt was mit?',N:WER,c:[
+ nm('Name','Desi,Philip,Harry,Sabine,Jan,Nic,Felix,Nathi'),
  {k:'Ankunft',v:'kommt',t:'',e:' kommt',ord:1,lt:'kommt früher als',gt:'kommt später als',adj:'kommt genau eine Viertelstunde vor',dat:1,i:it('17:30=um 17:30 Uhr,17:45=um 17:45 Uhr,18:00=um 18:00 Uhr,18:15=um 18:15 Uhr,18:30=um 18:30 Uhr,18:45=um 18:45 Uhr')},
  {k:'Gericht',v:'kocht',t:'',e:' kocht',i:it('Braten=den Braten,Lasagne=die Lasagne,Suppe=die Suppe,Auflauf=den Auflauf,Knödel=die Knödel,Gulasch=das Gulasch,Pizza=die Pizza,Risotto=das Risotto')},
  {k:'Getränk',v:'trinkt',t:'',e:' trinkt',i:it('Wasser=das Wasser,Saft=den Saft,Wein=den Wein,Bier=das Bier,Schorle=die Schorle,Tee=den Tee')},
@@ -211,8 +212,6 @@ const DIFF=[
  {n:'Mittel',c:3,s:5,w:{pos:1,neg:3,either:2,neither:3,less:3,adj:2,cross:1},maxPos:2,maxCross:1},
  {n:'Schwer',c:4,s:4,w:{pos:1,neg:3,either:2,neither:3,less:3,adj:2,cross:2},maxPos:2,maxCross:2},
  {n:'Knifflig',c:4,s:5,w:{pos:1,neg:3,either:2,neither:3,less:4,adj:2,cross:3},maxPos:2,maxCross:3}];
-
-const size=(th,d)=>th.g?{...DIFF[d],c:th.g[d][0],s:th.g[d][1]}:DIFF[d];
 
 // ---------- Zufall mit festem Startwert ----------
 function rng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}
@@ -280,9 +279,11 @@ const solved=(P,K)=>{const n=P.s,N=n*P.cats.length;for(let i=0;i<n;i++)for(let k
 
 // ---------- Rätsel erzeugen ----------
 function make(id){
- const[tid,di]=id.split('|'),th=T.find(t=>t.id==tid),D=size(th,+di),r=rng(id),n=D.s;
+ const[tid,di,nr]=id.split('|'),th=T.find(t=>t.id==tid),D=DIFF[+di],r=rng(id),n=D.s;
  const cats=[th.c[0],th.c[1],...shuf(th.c.slice(2),r).slice(0,D.c-2)].map(c=>{const o={...c};
-  if(c.ord){const s=r()*(c.i.length-n+1)|0;o.i=c.i.slice(s,s+n)}else o.i=shuf(c.i,r).slice(0,n);return o});
+  if(c.ord){const s=r()*(c.i.length-n+1)|0;o.i=c.i.slice(s,s+n)}else if(c.name&&th.v&&+nr){ // Paare 1+2, 3+4 …: Das zweite Rätsel beginnt mit den noch fehlenden Personen
+   const p=shuf(c.i,rng(tid+di+'paar'+((+nr+1)/2|0))),q=+nr%2?p:[...p.slice(n),...p.slice(0,n)];o.i=shuf(q.slice(0,n),r)}
+  else o.i=shuf(c.i,r).slice(0,n);return o});
  const c=cats.length,N=n*c,P={id,th,d:+di,N:th.N,s:n,cats};
  const sol=cats.map((_,k)=>k?shuf([...Array(n).keys()],r):[...Array(n).keys()]); // sol[k][person]=Position
  P.sol=sol;P.X=new Uint8Array(N*N).fill(1);for(let p=0;p<n;p++)for(let a=0;a<c;a++)for(let b=0;b<c;b++)P.X[(a*n+sol[a][p])*N+b*n+sol[b][p]]=2;
@@ -316,8 +317,8 @@ function clean(o){const s=blank();if(!o||typeof o!='object')return s;const E=x=>
  for(const[k,v]of E(o.next))if(okId(k+'|1')&&num(v)>0)s.next[k]=num(v,999999);
  for(const[k,v]of E(o.won))if(okId(k))s.won[k]=num(v)||1;
  for(const[k,v]of E(o.meta))if(s.won[k]&&v)s.meta[k]={h:num(v.h,999),d:/^\d{4}-\d\d-\d\d$/.test(v.d)?v.d:''};
- // Themen mit fester Personenzahl: Ältere Spielstände passen nicht mehr zum Raster
- for(const[k,v]of E(o.saves))if(okId(k)&&v&&(v.v==2||!T.find(t=>t.id==k.split('|')[0]).g))s.saves[k]={...(v.v==2?{v:2}:{}),m:/^[012]*$/.test(v.m)?String(v.m):'',ok:Array.isArray(v.ok)?v.ok.map(x=>num(x,99)):[],t:num(v.t),h:num(v.h,999)};
+ // Spielstände aus einer älteren Fassung des Themas passen nicht mehr zum Raster
+ for(const[k,v]of E(o.saves))if(okId(k)&&v&&(T.find(t=>t.id==k.split('|')[0]).v||0)==(v.v||0))s.saves[k]={...(v.v?{v:num(v.v)}:{}),m:/^[012]*$/.test(v.m)?String(v.m):'',ok:Array.isArray(v.ok)?v.ok.map(x=>num(x,99)):[],t:num(v.t),h:num(v.h,999)};
  s.diff=num(o.diff,3);s.last=s.saves[o.last]?o.last:null;s.open=o.open&&s.last?1:0;s.seen=o.seen?1:0;
  // Ältere Stände ohne Schalter: Vorhandene Ergebnisse bleiben erhalten
  s.stat=(o.stat===undefined?Object.keys(s.won).length:o.stat)?1:0;
@@ -349,7 +350,7 @@ function home(){S.open=0;save();P=null;$('game').hidden=true;$('stats').hidden=t
  $('lead').innerHTML=(l?`<button data-id="${S.last}">${ART[S.last.split('|')[0]]}<span><b>Weiterspielen</b><small>${label(S.last)}, ${time(l.t)}</small></span></button>`:'')+
  `<button data-id="${dl}">${ART[dl.split('|')[0]]}<span><b>Rätsel des Tages</b><small>${S.won[dl]?'Gelöst in '+time(S.won[dl]):label(dl)}</small></span></button>`;
  $('diff').innerHTML=DIFF.map((d,i)=>`<button data-d="${i}" aria-pressed="${i==S.diff}">${d.n}<small>${d.c}×${d.s}</small></button>`).join('');
- $('themes').innerHTML=T.map(t=>{const q=size(t,S.diff),n=Object.keys(S.won).filter(k=>k.startsWith(t.id+'|'+S.diff+'|')).length;return`<button data-t="${t.id}">${ART[t.id]}<div><b>${t.n}</b><small>${t.d}</small>${q.c!=DIFF[S.diff].c||q.s!=DIFF[S.diff].s?`<small>Raster ${q.c}×${q.s}</small>`:''}${n?`<i>${n} gelöst</i>`:''}</div></button>`}).join('')}
+ $('themes').innerHTML=T.map(t=>{const n=Object.keys(S.won).filter(k=>k.startsWith(t.id+'|'+S.diff+'|')).length;return`<button data-t="${t.id}">${ART[t.id]}<div><b>${t.n}</b><small>${t.d}</small>${n?`<i>${n} gelöst</i>`:''}</div></button>`}).join('')}
 $('lead').onclick=e=>{const b=e.target.closest('button');if(b)start(b.dataset.id)};
 $('diff').onclick=e=>{const b=e.target.closest('button');if(b){fresh=0;S.diff=+b.dataset.d;home()}};
 const nextId=(t,d)=>t+'|'+d+'|'+(S.next[t+'|'+d]||1);
@@ -384,7 +385,7 @@ $('imp').onchange=async()=>{const f=$('imp').files[0];$('imp').value='';if(!f)re
 let P,N,M,E,G,hist,zoom,direct,sel=-1,tip=null,bad=new Set(),tw,cells=[];
 const enc=m=>m.join('');
 function start(id){fresh=0;P=make(id);N=P.s*P.cats.length;
- G=S.saves[id]||(S.saves[id]={m:'',ok:[],t:0,h:0,...(P.th.g?{v:2}:{})});
+ G=S.saves[id]||(S.saves[id]={m:'',ok:[],t:0,h:0,...(P.th.v?{v:P.th.v}:{})});
  M=G.m.length==N*N?Uint8Array.from(G.m,Number):new Uint8Array(N*N);
  hist=[];zoom=null;sel=-1;tip=null;bad.clear();S.last=id;S.open=1;
  const ks=Object.keys(S.saves);if(ks.length>40)delete S.saves[ks.find(k=>k!=id)];

@@ -145,8 +145,8 @@ function clean(o){const s=blank();if(!o||typeof o!='object')return s;const E=x=>
  for(const[k,v]of E(o.next))if(okId(k+'|1')&&num(v)>0)s.next[k]=num(v,999999);
  for(const[k,v]of E(o.won))if(okId(k))s.won[k]=num(v)||1;
  for(const[k,v]of E(o.meta))if(s.won[k]&&v)s.meta[k]={h:num(v.h,999),d:/^\d{4}-\d\d-\d\d$/.test(v.d)?v.d:''};
- // Themen mit fester Personenzahl: Ältere Spielstände passen nicht mehr zum Raster
- for(const[k,v]of E(o.saves))if(okId(k)&&v&&(v.v==2||!T.find(t=>t.id==k.split('|')[0]).g))s.saves[k]={...(v.v==2?{v:2}:{}),m:/^[012]*$/.test(v.m)?String(v.m):'',ok:Array.isArray(v.ok)?v.ok.map(x=>num(x,99)):[],t:num(v.t),h:num(v.h,999)};
+ // Spielstände aus einer älteren Fassung des Themas passen nicht mehr zum Raster
+ for(const[k,v]of E(o.saves))if(okId(k)&&v&&(T.find(t=>t.id==k.split('|')[0]).v||0)==(v.v||0))s.saves[k]={...(v.v?{v:num(v.v)}:{}),m:/^[012]*$/.test(v.m)?String(v.m):'',ok:Array.isArray(v.ok)?v.ok.map(x=>num(x,99)):[],t:num(v.t),h:num(v.h,999)};
  s.diff=num(o.diff,3);s.last=s.saves[o.last]?o.last:null;s.open=o.open&&s.last?1:0;s.seen=o.seen?1:0;
  // Ältere Stände ohne Schalter: Vorhandene Ergebnisse bleiben erhalten
  s.stat=(o.stat===undefined?Object.keys(s.won).length:o.stat)?1:0;
@@ -178,7 +178,7 @@ function home(){S.open=0;save();P=null;$('game').hidden=true;$('stats').hidden=t
  $('lead').innerHTML=(l?`<button data-id="${S.last}">${ART[S.last.split('|')[0]]}<span><b>Weiterspielen</b><small>${label(S.last)}, ${time(l.t)}</small></span></button>`:'')+
  `<button data-id="${dl}">${ART[dl.split('|')[0]]}<span><b>Rätsel des Tages</b><small>${S.won[dl]?'Gelöst in '+time(S.won[dl]):label(dl)}</small></span></button>`;
  $('diff').innerHTML=DIFF.map((d,i)=>`<button data-d="${i}" aria-pressed="${i==S.diff}">${d.n}<small>${d.c}×${d.s}</small></button>`).join('');
- $('themes').innerHTML=T.map(t=>{const q=size(t,S.diff),n=Object.keys(S.won).filter(k=>k.startsWith(t.id+'|'+S.diff+'|')).length;return`<button data-t="${t.id}">${ART[t.id]}<div><b>${t.n}</b><small>${t.d}</small>${q.c!=DIFF[S.diff].c||q.s!=DIFF[S.diff].s?`<small>Raster ${q.c}×${q.s}</small>`:''}${n?`<i>${n} gelöst</i>`:''}</div></button>`}).join('')}
+ $('themes').innerHTML=T.map(t=>{const n=Object.keys(S.won).filter(k=>k.startsWith(t.id+'|'+S.diff+'|')).length;return`<button data-t="${t.id}">${ART[t.id]}<div><b>${t.n}</b><small>${t.d}</small>${n?`<i>${n} gelöst</i>`:''}</div></button>`}).join('')}
 $('lead').onclick=e=>{const b=e.target.closest('button');if(b)start(b.dataset.id)};
 $('diff').onclick=e=>{const b=e.target.closest('button');if(b){fresh=0;S.diff=+b.dataset.d;home()}};
 const nextId=(t,d)=>t+'|'+d+'|'+(S.next[t+'|'+d]||1);
@@ -213,7 +213,7 @@ $('imp').onchange=async()=>{const f=$('imp').files[0];$('imp').value='';if(!f)re
 let P,N,M,E,G,hist,zoom,direct,sel=-1,tip=null,bad=new Set(),tw,cells=[];
 const enc=m=>m.join('');
 function start(id){fresh=0;P=make(id);N=P.s*P.cats.length;
- G=S.saves[id]||(S.saves[id]={m:'',ok:[],t:0,h:0,...(P.th.g?{v:2}:{})});
+ G=S.saves[id]||(S.saves[id]={m:'',ok:[],t:0,h:0,...(P.th.v?{v:P.th.v}:{})});
  M=G.m.length==N*N?Uint8Array.from(G.m,Number):new Uint8Array(N*N);
  hist=[];zoom=null;sel=-1;tip=null;bad.clear();S.last=id;S.open=1;
  const ks=Object.keys(S.saves);if(ks.length>40)delete S.saves[ks.find(k=>k!=id)];
